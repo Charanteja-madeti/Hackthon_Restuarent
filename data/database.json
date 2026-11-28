@@ -1,0 +1,91 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "name": "Margherita Pizza",
+      "description": "Tomato, mozzarella, basil",
+      "price": 12.5,
+      "category": "Mains"
+    },
+    {
+      "id": 2,
+      "name": "Creamy Truffle Pasta",
+      "description": "Wild mushroom, parmesan, herbs",
+      "price": 16,
+      "category": "Mains"
+    },
+    {
+      "id": 3,
+      "name": "Crispy Calamari",
+      "description": "Lemon aioli, fresh parsley",
+      "price": 10,
+      "category": "Starters"
+    },
+    {
+      "id": 4,
+      "name": "Lemon Cheesecake",
+      "description": "Vanilla cream, berry compote",
+      "price": 8,
+      "category": "Desserts"
+    },
+    {
+      "id": 5,
+      "name": "Non-Veg Mixed Biriyani",
+      "description": "Biriyani with chicken,mutton,prawns,fish",
+      "price": 399,
+      "category": "Mains"
+    }
+  ],
+  "users": [
+    {
+      "id": "9fef45d2-9eae-478e-ab43-13ddf469c6ef",
+      "name": "Charan Teja",
+      "email": "madeticharantej@gmail.com",
+      "role": "user",
+      "salt": "ce6625ed4c252f6232a7cdc9bbfabddf",
+      "passwordHash": "4f0a0d3d69dbe328a41bc13c64b8d847a67e7c26104d27bb98d9db706127319eb23f8c1dc180f57a91808118f56d2c232340f21eb304e9cce2f8bee8b16594b1"
+    },
+    {
+      "id": "61a72629-13eb-46b1-a4f1-5ed3f391d497",
+      "name": "Charan Teja",
+      "email": "2400090002csit@gmail.com",
+      "role": "user",
+      "authProvider": "google"
+    },
+    {
+      "id": "a8f4ea96-2948-4a5a-a97e-daed71e5b505",
+      "name": "Charan Teja",
+      "email": "madeticharanteja19@gmail.com",
+      "role": "delivery_agent",
+      "approvalStatus": "pending",
+      "salt": "a1011668f691d4dc202bd90baafc4816",
+      "passwordHash": "d8797ae311fb35714bb96a0232bf1a1ea26c7123a5ab01a241656c108dfdf853a428b3239c380c3d3d5856d67cb5a2f56aaaff93bca5fc456311a2c8376b7985"
+    }
+  ],
+  "orders": [
+    {
+      "id": "50fad4ad-7141-425b-8449-ebbc86abae3b",
+      "customerName": "Charan",
+      "items": [
+        {
+          "id": 4,
+          "name": "Lemon Cheesecake",
+          "description": "Vanilla cream, berry compote",
+          "price": 8,
+          "category": "Desserts",
+          "quantity": 1
+        }
+      ],
+      "total": 8,
+      "createdAt": "2026-10-16T06:07:11.349Z"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "dde4f115-74c0-4f28-ba25-58b2a422cc31",
+      "name": "Andhra's Largest Restuarent",
+      "address": "123 Main St, City, State 12345",
+      "createdAt": "2026-10-17T05:05:49.563Z"
+    }
+  ]
+}

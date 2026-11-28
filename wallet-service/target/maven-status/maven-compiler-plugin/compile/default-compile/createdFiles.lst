@@ -1,0 +1,7 @@
+com\restaurant\wallet\WalletServiceApplication.class
+com\restaurant\wallet\WalletController.class
+com\restaurant\wallet\WalletRepository.class
+com\restaurant\wallet\WalletEntity.class
+com\restaurant\wallet\WalletResponse.class
+com\restaurant\wallet\WalletService.class
+com\restaurant\wallet\WalletTopUpRequest.class

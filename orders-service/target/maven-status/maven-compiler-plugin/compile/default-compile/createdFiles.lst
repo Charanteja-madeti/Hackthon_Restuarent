@@ -1,0 +1,9 @@
+com\restaurant\orders\OrderItemRequest.class
+com\restaurant\orders\OrdersController.class
+com\restaurant\orders\OrderStatusRequest.class
+com\restaurant\orders\CreateOrderRequest.class
+com\restaurant\orders\OrderRepository.class
+com\restaurant\orders\OrderEntity.class
+com\restaurant\orders\OrderResponse.class
+com\restaurant\orders\OrdersServiceApplication.class
+com\restaurant\orders\OrdersService.class

@@ -1,0 +1,13 @@
+com\restaurant\user\ProfileUpdateRequest.class
+com\restaurant\user\UserRepository.class
+com\restaurant\user\UserServiceApplication.class
+com\restaurant\user\UserController.class
+com\restaurant\user\AuthResponse.class
+com\restaurant\user\AuthController.class
+com\restaurant\user\UserEntity.class
+com\restaurant\user\UserService.class
+com\restaurant\user\ScryptPasswordHasher.class
+com\restaurant\user\AgentApprovalRequest.class
+com\restaurant\user\SigninRequest.class
+com\restaurant\user\SignupRequest.class
+com\restaurant\user\UserResponse.class
