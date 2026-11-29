@@ -1,7 +1,9 @@
 package com.restaurant.user;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import com.restaurant.security.AuthenticationFailedException;
 import com.restaurant.security.ResourceConflictException;
@@ -9,14 +11,20 @@ import com.restaurant.security.ResourceNotFoundException;
 import com.restaurant.security.ServiceUnavailableException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService {
+    private static final int BCRYPT_MAX_PASSWORD_BYTES = 72;
+    private static final Pattern BCRYPT_HASH_PATTERN =
+            Pattern.compile("^\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}$");
+
     private final UserRepository userRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final PasswordEncoder passwordEncoder;
     private final ScryptPasswordHasher passwordHasher;
     private final String adminEmail;
     private final String adminPassword;
@@ -24,11 +32,13 @@ public class UserService {
     public UserService(
             UserRepository userRepository,
             JdbcTemplate jdbcTemplate,
+            PasswordEncoder passwordEncoder,
             ScryptPasswordHasher passwordHasher,
             @Value("${ADMIN_EMAIL:}") String adminEmail,
             @Value("${ADMIN_PASSWORD:}") String adminPassword) {
         this.userRepository = userRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.passwordEncoder = passwordEncoder;
         this.passwordHasher = passwordHasher;
         this.adminEmail = adminEmail.trim().toLowerCase(Locale.ROOT);
         this.adminPassword = adminPassword;
@@ -45,6 +55,10 @@ public class UserService {
     }
 
     private UserEntity createUser(SignupRequest request, String role, String approvalStatus) {
+        if (!isBcryptPasswordLengthSupported(request.password())) {
+            throw new IllegalArgumentException("Password must not exceed 72 UTF-8 bytes.");
+        }
+
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         if (userRepository.existsByEmailIgnoreCase(email)) {
             throw new ResourceConflictException("An account with that email already exists.");
@@ -58,9 +72,8 @@ public class UserService {
         user.setAuthProvider("password");
         user.setPhone("");
         user.setLocation("");
-        String salt = passwordHasher.newSalt();
-        user.setSalt(salt);
-        user.setPasswordHash(passwordHasher.hash(request.password(), salt));
+        user.setSalt(null);
+        user.setPasswordHash(passwordEncoder.encode(request.password()));
         UserEntity saved = userRepository.saveAndFlush(user);
         jdbcTemplate.update(
                 "INSERT INTO user_wallets (user_id, balance) VALUES (?, 0)",
@@ -74,8 +87,7 @@ public class UserService {
         UserEntity user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> new AuthenticationFailedException("Email or password is incorrect."));
 
-        if (user.getSalt() == null || user.getPasswordHash() == null
-                || !passwordHasher.matches(request.password(), user.getSalt(), user.getPasswordHash())) {
+        if (!passwordMatches(user, request.password())) {
             throw new AuthenticationFailedException("Email or password is incorrect.");
         }
         if ("delivery_agent".equals(user.getRole()) && !"approved".equals(user.getApprovalStatus())) {
@@ -83,6 +95,33 @@ public class UserService {
         }
         user.setLastSeen(java.time.LocalDateTime.now());
         return userRepository.save(user);
+    }
+
+    private boolean passwordMatches(UserEntity user, String password) {
+        String encodedPassword = user.getPasswordHash();
+        if (encodedPassword == null) {
+            return false;
+        }
+
+        String salt = user.getSalt();
+        if (salt != null) {
+            if (!passwordHasher.matches(password, salt, encodedPassword)) {
+                return false;
+            }
+            if (isBcryptPasswordLengthSupported(password)) {
+                user.setPasswordHash(passwordEncoder.encode(password));
+                user.setSalt(null);
+            }
+            return true;
+        }
+
+        return BCRYPT_HASH_PATTERN.matcher(encodedPassword).matches()
+                && isBcryptPasswordLengthSupported(password)
+                && passwordEncoder.matches(password, encodedPassword);
+    }
+
+    private boolean isBcryptPasswordLengthSupported(String password) {
+        return password.getBytes(StandardCharsets.UTF_8).length <= BCRYPT_MAX_PASSWORD_BYTES;
     }
 
     public UserEntity requireById(String id) {

@@ -20,6 +20,8 @@
 
     <modules>
         <module>common-security</module>
+        <module>discovery-server</module>
+        <module>api-gateway</module>
         <module>user-service</module>
         <module>catalog-service</module>
         <module>orders-service</module>
@@ -30,7 +32,20 @@
     <properties>
         <java.version>17</java.version>
         <maven.compiler.parameters>true</maven.compiler.parameters>
+        <spring-cloud.version>2025.0.3</spring-cloud.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>

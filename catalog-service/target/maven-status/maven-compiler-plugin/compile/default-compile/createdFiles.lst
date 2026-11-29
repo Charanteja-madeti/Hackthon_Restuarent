@@ -1,11 +1,11 @@
-com\restaurant\catalog\MenuItemRequest.class
-com\restaurant\catalog\CatalogService.class
 com\restaurant\catalog\RestaurantRepository.class
-com\restaurant\catalog\RestaurantResponse.class
 com\restaurant\catalog\RestaurantController.class
 com\restaurant\catalog\RestaurantRequest.class
+com\restaurant\catalog\MenuItemRepository.class
+com\restaurant\catalog\MenuItemRequest.class
+com\restaurant\catalog\CatalogService.class
+com\restaurant\catalog\RestaurantResponse.class
 com\restaurant\catalog\CatalogServiceApplication.class
 com\restaurant\catalog\Restaurant.class
 com\restaurant\catalog\MenuItemResponse.class
 com\restaurant\catalog\MenuItem.class
-com\restaurant\catalog\MenuItemRepository.class
